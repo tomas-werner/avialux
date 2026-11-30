@@ -1,0 +1,94 @@
+name: atlas-finance-dev
+
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: atlas_finance
+      POSTGRES_PASSWORD: ${ATLAS_POSTGRES_PASSWORD:?Run python3 infra/init_local_env.py}
+      ATLAS_POSTGRES_PASSWORD: ${ATLAS_POSTGRES_PASSWORD:?Run python3 infra/init_local_env.py}
+      ATLAS_MIGRATION_PASSWORD: ${ATLAS_MIGRATION_PASSWORD:?Run python3 infra/init_local_env.py}
+      ATLAS_APP_PASSWORD: ${ATLAS_APP_PASSWORD:?Run python3 infra/init_local_env.py}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init-app-roles.sh:/docker-entrypoint-initdb.d/01-atlas-roles.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "atlas_finance"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+    networks: [private]
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.api
+    environment:
+      ATLAS_ENV: development
+      ATLAS_DEV_AUTH: "true"
+      ATLAS_DATABASE_URL: postgresql+psycopg://atlas_app:${ATLAS_APP_PASSWORD:?Run python3 infra/init_local_env.py}@db:5432/atlas_finance
+      ATLAS_MIGRATION_DATABASE_URL: postgresql+psycopg://atlas_migrator:${ATLAS_MIGRATION_PASSWORD:?Run python3 infra/init_local_env.py}@db:5432/atlas_finance
+    command: ["sh", "-ec", "alembic upgrade head && python -m atlas.seed"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [private]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.api
+    environment:
+      ATLAS_ENV: development
+      ATLAS_DEV_AUTH: "true"
+      ATLAS_DATABASE_URL: postgresql+psycopg://atlas_app:${ATLAS_APP_PASSWORD:?Run python3 infra/init_local_env.py}@db:5432/atlas_finance
+      ATLAS_ALLOWED_ORIGINS: http://127.0.0.1:8080,http://localhost:8080,http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:8000,http://localhost:8000
+    command: ["uvicorn", "atlas.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks: [private]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.frontend
+      args:
+        VITE_API_MODE: live
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks: [private]
+    restart: unless-stopped
+
+networks:
+  private:
+    internal: true
+
+volumes:
+  postgres_data:

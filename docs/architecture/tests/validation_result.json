@@ -1,0 +1,196 @@
+{
+  "suite": "atlas_next integration",
+  "started_at": "2026-11-28T13:16:45.939Z",
+  "runtime": "ephemeral PGlite in-process, one connection",
+  "baseline": "/workspace/sites/atlas-finance/docs/architecture/tests/atlas_v0_3_baseline.sql",
+  "inputs": {
+    "/workspace/sites/atlas-finance/docs/architecture/tests/atlas_v0_3_baseline.sql": "f1896b3c5ff8ffb70e42171031b7966c87346439e581378425c2eba6b9cd392a",
+    "/workspace/sites/atlas-finance/docs/architecture/sql/01_schema.sql": "79dcbe165b373087e590b9617c2f67c069f5f5eda1f8d6717a59f816c1f56042",
+    "/workspace/sites/atlas-finance/docs/architecture/sql/02_security.sql": "172c87232c57bffa7676f807d6226242c7141fc2c71c2cf1863395d3d12d50b9",
+    "/workspace/sites/atlas-finance/docs/architecture/sql/03_workflow.sql": "bf70fe142ef19f284957c7265f2cb7a25af8075948aca95a931c97fbc00ecd46",
+    "/workspace/sites/atlas-finance/docs/architecture/sql/04_catalog_and_views.sql": "fbd345ce4d001fe5943546cdf99661b0bd0e39390dae5f2038608a3d2b976b56",
+    "/workspace/sites/atlas-finance/docs/architecture/sql/05_api_queries.sql": "0d7df20400944031351a251216263923aa068ffb76e02bb1c4400f3e6ceba5c2"
+  },
+  "checks": [
+    {
+      "name": "01_baseline_roles_and_fictional_two_organization_fixture",
+      "ok": true
+    },
+    {
+      "name": "02_atomic_extension_installation_01_to_04",
+      "ok": true
+    },
+    {
+      "name": "03_twenty_three_force_rls_tables_and_runtime_privileges",
+      "ok": true,
+      "detail": {
+        "total_tables": 25,
+        "force_rls_tables": 23
+      }
+    },
+    {
+      "name": "04_director_bootstrap_modules_explicit_permissions_and_periods",
+      "ok": true
+    },
+    {
+      "name": "05_no_context_exposes_zero_business_rows_and_views",
+      "ok": true
+    },
+    {
+      "name": "06_company_and_organization_read_isolation",
+      "ok": true
+    },
+    {
+      "name": "07_visual_preferences_are_owned_by_user_and_organization",
+      "ok": true
+    },
+    {
+      "name": "08_preference_whitelist_rejects_authority_and_invalid_values",
+      "ok": true
+    },
+    {
+      "name": "09_preference_revision_conflict_is_rejected",
+      "ok": true
+    },
+    {
+      "name": "10_missing_or_disabled_module_and_missing_acl_are_denied",
+      "ok": true
+    },
+    {
+      "name": "11_role_context_must_match_verified_membership",
+      "ok": true
+    },
+    {
+      "name": "12_cross_organization_company_and_period_writes_are_denied",
+      "ok": true
+    },
+    {
+      "name": "13_owned_draft_versions_have_canonical_creation_events",
+      "ok": true
+    },
+    {
+      "name": "14_section_and_balance_mutations_advance_parent_and_content_revisions",
+      "ok": true
+    },
+    {
+      "name": "15_source_document_import_hash_and_cross_scope_children",
+      "ok": true
+    },
+    {
+      "name": "16_nonfinite_financial_numbers_and_stale_child_revision_are_rejected",
+      "ok": true
+    },
+    {
+      "name": "17_calculations_and_calculated_metrics_do_not_advance_input_revision",
+      "ok": true
+    },
+    {
+      "name": "18_input_mutation_makes_prior_calculations_stale_and_blocks_submission",
+      "ok": true
+    },
+    {
+      "name": "19_stale_metric_can_be_deactivated_and_recalculated_without_rewriting_run",
+      "ok": true
+    },
+    {
+      "name": "20_blocking_quality_controls_require_current_passed_evidence",
+      "ok": true
+    },
+    {
+      "name": "21_legacy_binding_requires_frozen_source_in_the_same_company",
+      "ok": true
+    },
+    {
+      "name": "22_dependency_cannot_use_an_unapproved_source",
+      "ok": true,
+      "detail": "P0001"
+    },
+    {
+      "name": "23_closed_period_suspends_draft_writes_and_can_be_reopened",
+      "ok": true
+    },
+    {
+      "name": "24_workflow_requires_revision_comment_and_independent_reviewer",
+      "ok": true,
+      "detail": {
+        "rejected_null_expected_revision_sqlstate": "40001"
+      }
+    },
+    {
+      "name": "25_three_distinct_actors_approve_and_freeze_parent_and_children",
+      "ok": true
+    },
+    {
+      "name": "26_dependency_accepts_an_accessible_approved_source_only",
+      "ok": true
+    },
+    {
+      "name": "27_publication_preserves_hash_and_blocks_followup_parent_writes",
+      "ok": true
+    },
+    {
+      "name": "28_reporting_contains_separate_internal_and_published_sections",
+      "ok": true
+    },
+    {
+      "name": "29_associate_cannot_read_draft_reporting_before_three_actor_publication",
+      "ok": true
+    },
+    {
+      "name": "30_associate_reads_only_published_reporting_without_internal_material",
+      "ok": true
+    },
+    {
+      "name": "31_report_artifact_requires_published_snapshot_and_export_acl",
+      "ok": true
+    },
+    {
+      "name": "32_fresh_calculations_and_controls_allow_financial_publication",
+      "ok": true
+    },
+    {
+      "name": "33_every_version_revision_has_exactly_one_canonical_event",
+      "ok": true
+    },
+    {
+      "name": "34_forged_future_and_duplicate_events_are_rejected",
+      "ok": true
+    },
+    {
+      "name": "35_canonical_and_operational_journals_cannot_be_modified_or_deleted",
+      "ok": true
+    },
+    {
+      "name": "36_closed_period_rejects_new_versions_sources_and_child_changes",
+      "ok": true
+    },
+    {
+      "name": "37_api_examples_prepare_under_runtime_without_executing_business_writes",
+      "ok": true,
+      "detail": {
+        "prepared_statements": 13,
+        "business_execution": false
+      }
+    },
+    {
+      "name": "38_context_cleanup_baseline_preservation_and_stable_input_files",
+      "ok": true
+    }
+  ],
+  "limitations": [
+    "The measured WASM PostgreSQL version may differ from native PostgreSQL 16.",
+    "One connection: no concurrent sessions, lock contention or race verification.",
+    "SET ROLE checks privileges/RLS; login authentication, sockets, TLS and pooling are not exercised.",
+    "Direct execution of Alembic-generated baseline SQL; no SQLAlchemy/psycopg/online migration or HTTP test.",
+    "No persistence, backup/restore, Compose, worker, accounting engine or export-file generation test.",
+    "Application context is trusted backend input; this suite does not authorize direct SQL access for users."
+  ],
+  "engine": {
+    "version": "PostgreSQL 19.0 (PGlite 0.6.1) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+    "database": "postgres",
+    "bootstrap_user": "postgres"
+  },
+  "ok": true,
+  "finished_at": "2026-11-28T13:16:49.927Z",
+  "passed": 38
+}

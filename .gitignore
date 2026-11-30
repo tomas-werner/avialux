@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+backend/.venv/
+__pycache__/
+.pytest_cache/
+*.db
+*.sqlite*
+*.pyc
+*.egg-info/
+.coverage
+output/
+coverage/
+artifacts/
+frontend/public/downloads/

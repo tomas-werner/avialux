@@ -1,0 +1,124 @@
+.erp-portfolio{display:flex;flex-direction:column;gap:18px;min-width:0;font-size:16px;line-height:1.5}
+.erp-portfolio button,.erp-portfolio select,.erp-portfolio input{font-family:inherit}
+.erp-portfolio button{cursor:pointer}
+.erp-portfolio button:disabled{cursor:wait;opacity:.65}
+.erp-portfolio-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.erp-portfolio-heading h1{margin:0;font-size:27px;line-height:1.25;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.erp-portfolio-heading p{margin:7px 0 0;color:var(--muted);font-size:16px}
+.erp-scope-label{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;font-size:14px;color:var(--muted)}
+.erp-portfolio-controls{background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.erp-toolbar-primary,.erp-toolbar-secondary{display:flex;align-items:center;gap:12px;padding:16px;flex-wrap:wrap}
+.erp-toolbar-secondary{justify-content:space-between;border-block-start:1px solid var(--border);gap:14px;background:var(--surface-soft);border-radius:0 0 10px 10px}
+.erp-control,.erp-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--ink);padding:8px 12px;text-decoration:none;font-size:14px!important;font-weight:600;line-height:1.35;white-space:nowrap}
+.erp-control:hover,.erp-action:hover{border-color:var(--ui-accent-border,var(--accent,var(--teal)));background:var(--surface-soft)}
+.erp-control.selected{color:var(--ui-accent-text,var(--teal-text));border-color:var(--ui-accent-border,var(--border));background:var(--ui-accent-soft,var(--teal-light))}
+.erp-control.erp-new-company{background:var(--ui-accent,var(--teal));border-color:var(--ui-accent,var(--teal));color:#fff;padding-inline:16px}
+.erp-control.erp-new-company:hover{background:var(--ui-accent-hover,var(--teal));border-color:var(--ui-accent-hover,var(--teal))}
+.erp-portfolio-search{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:180px;min-height:42px;padding-inline:12px;border:1px solid var(--border);border-radius:6px;color:var(--muted);background:var(--surface)}
+.erp-portfolio-search:focus-within{outline:2px solid var(--ui-accent,var(--teal));outline-offset:2px}
+.erp-portfolio-search input{width:100%;min-width:0;border:0;outline:none!important;background:transparent;color:var(--ink);padding:8px 0;font-size:16px}
+.erp-portfolio-search input::placeholder{color:var(--muted);opacity:1}
+.erp-presentation-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative}
+.erp-view-switch{display:inline-flex;align-items:stretch;border:1px solid var(--border);border-radius:6px;background:var(--surface);overflow:hidden}
+.erp-view-switch button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 11px;border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:600}
+.erp-view-switch button+button{border-inline-start:1px solid var(--border)}
+.erp-view-switch button:hover{background:var(--surface-soft);color:var(--ink)}
+.erp-view-switch button.selected{color:var(--ui-accent-text,var(--teal-text));background:var(--ui-accent-soft,var(--teal-light))}
+.erp-view-switch button:focus-visible{outline-offset:-3px}
+.erp-column-picker{position:relative}
+.erp-column-popover{position:absolute;inset-block-start:calc(100% + 8px);inset-inline-end:0;z-index:25;width:288px;padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:9px;box-shadow:0 12px 32px #152e4226;color:var(--ink)}
+.erp-column-popover fieldset{margin:0;padding:0;border:0;min-width:0}
+.erp-column-popover legend{font-size:16px;font-weight:700;margin:0;padding:0}
+.erp-column-popover p{font-size:14px;color:var(--muted);margin:6px 0 11px;line-height:1.5}
+.erp-column-popover label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px;cursor:pointer}
+.erp-column-popover input{width:17px;height:17px;accent-color:var(--ui-accent,var(--teal));flex-shrink:0;margin:0}
+.erp-column-popover .erp-text-control{margin-block-start:10px;white-space:normal;text-align:start}
+.erp-column-done{width:100%;margin-block-start:12px}
+.erp-lifecycle-filters{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.erp-lifecycle-filters button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 10px;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.erp-lifecycle-filters button:hover{color:var(--ink);background:var(--surface)}
+.erp-lifecycle-filters button.selected{color:var(--ui-accent-text,var(--teal-text));background:var(--surface);border-color:var(--ui-accent-border,var(--border))}
+.erp-lifecycle-filters button span{font-size:14px;font-weight:500;min-width:20px;line-height:1.3;text-align:center;padding:2px 5px;background:var(--surface-soft);border-radius:4px;font-variant-numeric:tabular-nums}
+.erp-select-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.erp-select-controls label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted)}
+.erp-select-controls select{min-height:40px;max-width:210px;border:1px solid var(--border);border-radius:6px;background-color:var(--surface);color:var(--ink);padding-block:7px;padding-inline:9px;font-size:14px}
+.erp-text-control{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:4px 0;border:0;background:transparent;color:var(--ui-accent-text,var(--teal-text));font-size:14px!important;font-weight:600;line-height:1.5;text-decoration:underline;text-underline-offset:3px}
+.erp-portfolio-summary{border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.erp-portfolio-summary dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.erp-portfolio-summary dl>div{padding:14px 20px;min-width:0}
+.erp-portfolio-summary dl>div+div{border-inline-start:1px solid var(--border)}
+.erp-portfolio-summary dt{font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 5px}
+.erp-portfolio-summary dd{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink);margin:0}
+.erp-portfolio-summary>p{margin:0;border-block-start:1px solid var(--border);padding:10px 20px;font-size:14px;color:var(--muted)}
+.erp-portfolio-warning{display:flex;align-items:center;gap:12px;border:1px solid #d7b76b;border-radius:8px;background:var(--surface);color:var(--ink);padding:12px 16px}
+.erp-portfolio-warning>svg{flex-shrink:0;color:#a5701a}
+.erp-portfolio-warning p{flex:1;margin:0;font-size:14px}
+.erp-portfolio-results{background:var(--surface);border:1px solid var(--border);border-radius:10px;min-width:0;overflow:hidden}
+.erp-results-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;border-block-end:1px solid var(--border)}
+.erp-results-heading h2{font-size:17px;font-weight:650;color:var(--ink);margin:0}
+.erp-results-heading>span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.erp-table-scroll{overflow-x:auto;width:100%;overscroll-behavior-inline:contain}
+.erp-table-scroll:focus-visible{outline-offset:-3px}
+.erp-company-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:14px;text-align:start;color:var(--ink)}
+.erp-company-table th,.erp-company-table td{padding:18px 16px;text-align:start;border-block-end:1px solid var(--border);vertical-align:middle;line-height:1.5}
+.erp-company-table thead th{font-size:14px;font-weight:600;color:var(--muted);background:var(--surface-soft);padding-block:12px;white-space:nowrap}
+.erp-company-table tbody th{width:26%;min-width:240px;font-weight:400}
+.erp-company-table tbody tr:last-child>*{border-block-end:0}
+.erp-company-table tbody tr:hover{background:var(--surface-soft)}
+.erp-company-table .erp-col-sector{max-width:200px;min-width:120px}
+.erp-company-table .erp-col-city{min-width:100px}
+.erp-company-table .erp-col-year{min-width:100px;font-variant-numeric:tabular-nums}
+.erp-company-table .erp-col-status{min-width:160px}
+.erp-company-table .erp-col-source{min-width:200px;max-width:270px}
+.erp-company-table .erp-col-actions{width:1%;white-space:nowrap}
+.erp-company-name{display:inline;max-width:100%;padding:0;border:0;background:transparent;color:var(--ink);font-size:16px!important;font-weight:650;line-height:1.45;text-align:start;text-decoration:none;overflow-wrap:anywhere}
+.erp-company-name:hover{color:var(--ui-accent-text,var(--teal-text));text-decoration:underline;text-underline-offset:3px}
+.erp-company-meta,.erp-card-code{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-block-start:7px}
+.erp-company-meta>bdi,.erp-card-code>bdi{color:var(--muted);font-size:14px;font-weight:500;letter-spacing:.02em}
+.erp-lifecycle{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid var(--border);border-radius:4px;font-size:14px;font-weight:500;line-height:1.4;color:var(--muted);white-space:nowrap}
+.erp-lifecycle-active{background:var(--surface-soft)}
+.erp-lifecycle-inactive,.erp-lifecycle-trash{border-style:dashed}
+.erp-portfolio .erp-company-table .status-badge,.erp-portfolio .erp-company-card .status-badge{font-size:14px;line-height:1.4;white-space:nowrap}
+.erp-field-muted{font-size:14px;color:var(--muted)}
+.erp-field-error{font-size:14px;color:#a64535;font-weight:600}
+:root[data-theme=dark] .erp-field-error{color:#ffb5a6}
+.erp-source{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:14px}
+.erp-source>span{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.erp-source svg{flex-shrink:0;margin-block-start:3px;color:var(--muted)}
+.erp-source bdi{overflow-wrap:anywhere;min-width:0;font-weight:500}
+.erp-source small{font-size:14px;color:var(--muted)}
+.erp-company-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.erp-action{min-height:38px;padding:7px 10px}
+.erp-action-open{color:var(--ui-accent-text,var(--teal-text));border-color:var(--ui-accent-border,var(--border));background:var(--ui-accent-soft,var(--teal-light))}
+.erp-action-open:hover{background:var(--ui-accent-soft,var(--teal-light));border-color:var(--ui-accent,var(--teal))}
+.erp-company-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;padding:20px;background:var(--surface-soft)}
+.erp-company-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.erp-company-card>header{padding:18px 18px 14px;border-block-end:1px solid var(--border)}
+.erp-card-code{margin:0;justify-content:space-between}
+.erp-company-card h3{font-size:16px;line-height:1.45;margin:10px 0 0;font-weight:650}
+.erp-company-card>dl{display:grid;gap:12px;margin:0;padding:16px 18px;flex:1}
+.erp-card-field{display:grid;grid-template-columns:95px minmax(0,1fr);align-items:start;gap:12px}
+.erp-card-field dt,.erp-card-field dd{font-size:14px;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.erp-card-field dt{color:var(--muted)}
+.erp-card-field dd{color:var(--ink)}
+.erp-company-card>footer{padding:14px 18px;border-block-start:1px solid var(--border);margin-block-start:auto}
+.erp-company-card .erp-company-actions{justify-content:space-between}
+.erp-company-card .erp-action{min-height:42px}
+.erp-portfolio-empty{padding:46px 24px;text-align:center;color:var(--muted)}
+.erp-portfolio-empty>svg{color:var(--muted);margin-block-end:8px}
+.erp-portfolio-empty h3{margin:4px 0 8px;font-size:18px;color:var(--ink);font-weight:600}
+.erp-portfolio-empty p{margin:0 auto 18px;max-width:580px;font-size:16px}
+.erp-portfolio-footnote{display:flex;align-items:flex-start;gap:8px;padding:13px 20px;border-block-start:1px solid var(--border);font-size:14px;color:var(--muted);background:var(--surface)}
+.erp-portfolio-footnote>svg{flex-shrink:0;margin-block-start:3px}
+.erp-portfolio-footnote p{margin:0;font-size:14px}
+.erp-portfolio[data-density=compact]{gap:14px}
+.erp-portfolio[data-density=compact] .erp-toolbar-primary,.erp-portfolio[data-density=compact] .erp-toolbar-secondary{padding-block:10px}
+.erp-portfolio[data-density=compact] .erp-portfolio-summary dl>div{padding-block:10px}
+.erp-portfolio[data-density=compact] .erp-company-table tbody th,.erp-portfolio[data-density=compact] .erp-company-table tbody td{padding-block:10px}
+.erp-portfolio[data-density=compact] .erp-company-card>header{padding-block:13px}
+.erp-portfolio[data-density=compact] .erp-company-card>dl{padding-block:12px;gap:8px}
+.erp-portfolio[data-density=compact] .erp-company-card>footer{padding-block:10px}
+@media(min-width:1600px){.erp-company-grid{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}}
+@media(max-width:1100px){.erp-scope-label{display:none}.erp-select-controls{justify-content:flex-start}.erp-portfolio-summary dl>div{padding-inline:15px}.erp-toolbar-secondary{align-items:flex-start}}
+@media(max-width:720px){.erp-portfolio{gap:14px}.erp-portfolio-heading h1{font-size:24px}.erp-portfolio-heading p{font-size:16px}.erp-toolbar-primary,.erp-toolbar-secondary{padding:12px;gap:12px}.erp-presentation-controls{width:100%;gap:7px}.erp-presentation-controls>.erp-control,.erp-column-picker>.erp-control{padding-inline:9px}.erp-column-picker{position:static}.erp-column-popover{inset-inline:0;width:auto;inset-block-start:calc(100% + 8px)}.erp-portfolio-search{flex-basis:150px;min-width:0}.erp-control,.erp-view-switch button,.erp-lifecycle-filters button{min-height:44px}.erp-lifecycle-filters{gap:3px;width:100%}.erp-lifecycle-filters button{padding-inline:8px;gap:5px}.erp-select-controls{width:100%;align-items:flex-start;gap:10px}.erp-select-controls label{flex:1 1 145px;display:flex;flex-direction:column;align-items:stretch;gap:5px}.erp-select-controls select{width:100%;max-width:none;min-height:44px}.erp-select-controls>.erp-text-control{width:100%;justify-content:flex-start}.erp-portfolio-summary dl{grid-template-columns:repeat(2,minmax(0,1fr))}.erp-portfolio-summary dl>div{padding:13px 15px}.erp-portfolio-summary dl>div:nth-child(3){border-inline-start:0}.erp-portfolio-summary dl>div:nth-child(n+3){border-block-start:1px solid var(--border)}.erp-portfolio-summary dt{min-height:40px}.erp-portfolio-summary dd{font-size:24px}.erp-portfolio-summary>p{padding-inline:15px}.erp-results-heading{padding:14px 16px}.erp-company-grid{padding:12px;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}.erp-company-card>header,.erp-company-card>dl,.erp-company-card>footer{padding-inline:16px}.erp-company-table tbody th,.erp-company-table tbody td{padding:14px 12px}.erp-company-actions .erp-action{min-height:44px}.erp-portfolio-warning{flex-wrap:wrap;gap:9px;padding:12px}.erp-portfolio-warning p{flex-basis:calc(100% - 35px)}.erp-portfolio-warning .erp-control{margin-inline-start:28px}.erp-portfolio-footnote{padding:13px 15px}.erp-portfolio-empty{padding:36px 18px}}
+@media(max-width:390px){.erp-view-switch button{padding-inline:8px}.erp-presentation-controls{gap:6px}.erp-presentation-controls>.erp-control,.erp-column-picker>.erp-control{padding-inline:8px;gap:5px}.erp-presentation-controls svg{width:15px;height:15px}.erp-card-field{grid-template-columns:85px minmax(0,1fr);gap:8px}}

@@ -1,0 +1,15 @@
+**
+!package.json
+!package-lock.json
+!frontend/
+!frontend/**
+!infra/
+!infra/nginx/
+!infra/nginx/default.conf
+!infra/Dockerfile.frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+frontend/**/__pycache__/
+frontend/public/downloads/
